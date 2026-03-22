@@ -1,13 +1,13 @@
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="./screenshots/homepage.png" width="48%" />
-  <img src="./screenshots/aboutpage.png" width="48%" />
+  <img src="./pophen-website/screenshots/homepage.png" width="48%" />
+  <img src="./pophen-website/screenshots/aboutpage.png" width="48%" />
 </p>
 
 <p align="center">
-  <img src="./screenshots/celings.png" width="48%" />
-  <img src="./screenshots/mobilecleanunit.png" width="48%" />
+  <img src="./pophen-website/screenshots/celings.png" width="48%" />
+  <img src="./pophen-website/screenshots/mobilecleanunit.png" width="48%" />
 </p>
 
 # Pophen India Ltd - Cleanroom Engineering Website
