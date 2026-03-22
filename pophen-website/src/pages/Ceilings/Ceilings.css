@@ -1,0 +1,483 @@
+/* --- CEILINGS HERO SECTION --- */
+
+.ceilings-page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.ceilings-hero {
+  display: flex;
+  height: 60vh; /* Adjust based on desired header height */
+  min-height: 400px;
+  width: 100%;
+}
+
+.ceilings-hero-content {
+  flex: 1;
+  background-color: #008ccf; /* Bright blue brand color from image */
+  display: flex;
+  align-items: center;
+  padding-left: 8%;
+  position: relative;
+}
+
+.category-subtitle {
+  color: #ffffff;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.hero-main-title {
+  color: #ffffff;
+  font-size: 5rem;
+  font-weight: 300; /* Thin font as per brand style */
+  margin: 0;
+  line-height: 1;
+}
+
+.accent-line {
+  width: 60px;
+  height: 4px;
+  background-color: #ffffff;
+  margin-top: 20px;
+}
+
+.ceilings-hero-image {
+  flex: 1.2;
+  overflow: hidden;
+}
+
+.ceilings-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- ANIMATIONS --- */
+
+.animate-slide-in-left {
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+@media (max-width: 1024px) {
+  .hero-main-title {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ceilings-hero {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .ceilings-hero-content {
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .accent-line {
+    margin: 20px auto 0;
+  }
+
+  .hero-main-title {
+    font-size: 3.5rem;
+  }
+
+  .ceilings-hero-image {
+    height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-main-title {
+    font-size: 2.8rem;
+  }
+}
+
+/* --- TECHNICAL INFO SECTION --- */
+
+.ceilings-info-section {
+  padding: 80px 0;
+  background-color: #ffffff;
+}
+
+.info-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  gap: 60px;
+  padding: 0 40px;
+  align-items: flex-start;
+}
+
+.info-text-content {
+  flex: 1;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+.technical-box {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+.tech-title {
+  font-size: 1.4rem;
+  color: #003366;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.technical-box p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+/* Right Side Image Styling */
+.info-image-container {
+  flex: 1;
+  position: sticky;
+  top: 100px; /* Floats with user scroll */
+}
+
+.side-image {
+  width: 100%;
+  height: auto;
+  box-shadow: 20px 20px 60px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+
+/* --- ANIMATIONS --- */
+
+.animate-fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+@media (max-width: 1100px) {
+  .info-container {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 992px) {
+  .info-container {
+    flex-direction: column; /* Stacks image below text */
+  }
+
+  .info-image-container {
+    position: static;
+    width: 100%;
+    margin-top: 40px;
+  }
+
+  .intro-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ceilings-info-section {
+    padding: 40px 0;
+  }
+  
+  .info-container {
+    padding: 0 20px;
+  }
+}
+
+/* --- TARGETS SECTION (IMAGE LEFT) --- */
+
+.ceilings-targets-section {
+  padding: 100px 0;
+  background-color: #fcfcfc;
+  overflow: hidden;
+}
+
+.targets-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 0 40px;
+}
+
+.targets-image-wrapper {
+  flex: 1;
+}
+
+.targets-side-image {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: -20px 20px 60px rgba(0,0,0,0.1);
+}
+
+.targets-text-content {
+  flex: 1;
+}
+
+.section-main-title {
+  font-size: 3rem;
+  color: #003366;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.section-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.targets-list {
+  list-style: none;
+  padding: 0;
+}
+
+.targets-list li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Custom Bullet Points based on */
+.targets-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #003366;
+  font-weight: bold;
+  font-size: 1.5rem;
+  top: -4px;
+}
+
+/* --- ANIMATIONS --- */
+
+.animate-slide-in-right {
+  animation: slideInRight 1s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+@media (max-width: 1024px) {
+  .targets-container {
+    gap: 40px;
+  }
+  
+  .section-main-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .targets-container {
+    flex-direction: column;
+  }
+
+  .targets-image-wrapper {
+    width: 100%;
+    order: 2; /* Image goes below text on mobile */
+  }
+
+  .targets-side-image {
+    height: 400px;
+  }
+
+  .targets-text-content {
+    width: 100%;
+    order: 1;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-main-title {
+    font-size: 2rem;
+  }
+  
+  .targets-container {
+    padding: 0 20px;
+  }
+}
+
+/* CTA Section Styling */
+.ceilings-cta-section {
+  padding: 80px 10%;
+  background: linear-gradient(135deg, #003366 0%, #0077be 50%, #00aaff 100%);
+  color: white;
+  overflow: hidden;
+}
+
+.cta-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.cta-left {
+  flex: 1;
+}
+
+.cta-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300; /* Light weight matches the image style */
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.cta-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.cta-description {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  max-width: 400px;
+  opacity: 0.9;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+/* Button Styles */
+.btn-direct, .btn-route {
+  padding: 12px 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid white;
+}
+
+.btn-direct {
+  background: white;
+  color: #0077be;
+}
+
+.btn-direct:hover {
+  background: transparent;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.btn-route {
+  background: transparent;
+  color: white;
+}
+
+.btn-route:hover {
+  background: white;
+  color: #0077be;
+  transform: translateY(-3px);
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 992px) {
+  .cta-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cta-description {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .cta-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ceilings-cta-section {
+    padding: 60px 5%;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-direct, .btn-route {
+    width: 100%;
+  }
+}
+
+/* --- Animation (If not already in your CSS) --- */
+.animate-fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

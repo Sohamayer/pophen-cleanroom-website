@@ -1,0 +1,346 @@
+.windows-page {
+  overflow-x: hidden;
+}
+
+.windows-hero {
+  display: flex;
+  min-height: 500px;
+  width: 100%;
+  background-color: #0a1120; /* Matches your premium dark theme */
+}
+
+/* Left Content Area */
+.windows-hero-content {
+  flex: 1.2;
+  background: linear-gradient(135deg, #003366 0%, #0077be 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 80px 60px;
+}
+
+.content-inner {
+  max-width: 600px;
+  width: 100%;
+}
+
+.category-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.main-title {
+  font-size: clamp(2.8rem, 7vw, 5.5rem); /* Scales based on viewport */
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.accent-line {
+  width: 80px;
+  height: 4px;
+  background-color: white;
+  margin-top: 30px;
+}
+
+/* Right Image Area */
+.windows-hero-image {
+  flex: 1.5;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 2s ease-out;
+}
+
+.windows-hero-image:hover .hero-right-img {
+  transform: scale(1.08); /* Slow zoom creates the 'alive' feeling */
+}
+
+/* --- Animations --- */
+.animate-slide-in-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-80px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; filter: contrast(1.2) brightness(0.8); }
+  to { opacity: 1; filter: contrast(1) brightness(1); }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+  .windows-hero {
+    flex-direction: column; /* Stacks vertically for tablets/mobile */
+  }
+  
+  .windows-hero-content {
+    padding: 100px 40px;
+    text-align: center;
+  }
+  
+  .accent-line {
+    margin: 30px auto 0;
+  }
+
+  .windows-hero-image {
+    height: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .windows-hero-content {
+    padding: 80px 20px;
+  }
+
+  .windows-hero-image {
+    height: 300px;
+  }
+}
+
+/* Technical Info Section Styling */
+.windows-info-section {
+  padding: 100px 8%;
+  background-color: #ffffff;
+}
+
+.info-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+  max-width: 1600px; /* Wider container for larger image */
+  margin: 0 auto;
+}
+
+.info-text-content {
+  flex: 1; /* Balanced text side */
+}
+
+.intro-text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+/* Technical Grouping */
+.technical-group {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.tech-item {
+  border-left: 3px solid #0077be;
+  padding-left: 25px;
+}
+
+.tech-title {
+  color: #003366;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tech-item p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+  margin: 0;
+}
+
+/* Large Image Container */
+.info-image-container {
+  flex: 1.4; /* Makes the image significantly larger on the right */
+  position: sticky;
+  top: 50px;
+}
+
+.large-side-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+  transition: transform 0.8s ease;
+}
+
+.large-side-image:hover {
+  transform: scale(1.02);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1100px) {
+  .info-container {
+    flex-direction: column-reverse; /* Stacks image below text */
+    gap: 50px;
+  }
+
+  .info-image-container {
+    width: 100%;
+    position: static;
+  }
+
+  .windows-info-section {
+    padding: 60px 5%;
+  }
+}
+
+/* --- Animations --- */
+.animate-fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Final CTA Section Styling */
+.windows-cta-section {
+  padding: 120px 10%;
+  /* High-end blue gradient matching brand identity */
+  background: linear-gradient(105deg, #003366 0%, #0077be 60%, #00aaff 100%);
+  color: #ffffff;
+}
+
+.cta-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+.cta-content-left {
+  flex: 1.2;
+}
+
+.cta-display-title {
+  /* Fluid typography for responsiveness */
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.cta-content-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cta-text {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  opacity: 0.95;
+  max-width: 500px;
+}
+
+.cta-action-group {
+  display: flex;
+  gap: 20px;
+}
+
+/* Button Interactive States */
+.btn-primary, .btn-secondary-outline {
+  padding: 16px 40px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+  background-color: #ffffff;
+  color: #005bb5;
+  border: 2px solid #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.btn-secondary-outline {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.btn-secondary-outline:hover {
+  background-color: #ffffff;
+  color: #005bb5;
+  transform: translateY(-3px);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1100px) {
+  .cta-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .cta-text {
+    margin: 0 auto;
+  }
+
+  .cta-action-group {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .windows-cta-section {
+    padding: 80px 5%;
+  }
+
+  .cta-action-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-primary, .btn-secondary-outline {
+    width: 100%;
+  }
+}

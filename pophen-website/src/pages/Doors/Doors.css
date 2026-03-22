@@ -1,0 +1,399 @@
+.doors-page {
+  overflow-x: hidden;
+}
+
+.doors-hero {
+  display: flex;
+  min-height: 500px;
+  width: 100%;
+  background-color: #f8f9fa; /* Fallback */
+}
+
+/* Left Content Area */
+.doors-hero-content {
+  flex: 1.2; /* Slightly wider than the image side for balance */
+  background: linear-gradient(135deg, #003366 0%, #0077be 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 60px;
+}
+
+.content-inner {
+  max-width: 500px;
+  width: 100%;
+}
+
+.category-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.main-title {
+  font-size: clamp(3rem, 8vw, 6rem); /* Responsive typography */
+  font-weight: 300;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Right Image Area */
+.doors-hero-image {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.5s ease-out;
+}
+
+.doors-hero-image:hover .hero-right-img {
+  transform: scale(1.05); /* Subtle zoom for "alive" feel */
+}
+
+/* --- Animations --- */
+.animate-slide-in-left {
+  animation: slideInLeft 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; filter: blur(5px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+  .doors-hero {
+    flex-direction: column; /* Stack vertically on tablets */
+  }
+  
+  .doors-hero-content {
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  .doors-hero-image {
+    height: 400px; /* Fixed height for mobile image */
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 3rem;
+  }
+  
+  .doors-hero-content {
+    padding: 60px 20px;
+  }
+}
+
+/* Info Section Layout */
+.doors-info-section {
+  padding: 100px 10%;
+  background-color: #ffffff;
+}
+
+.info-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.info-text-content {
+  flex: 1.2;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* Technical Details Box */
+.technical-box {
+  margin-top: 40px;
+  padding: 30px;
+  background: #f0f7ff; /* Light blue tint */
+  border-left: 4px solid #0077be;
+}
+
+.tech-title {
+  color: #003366;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.technical-box p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Image Styling */
+.info-image-container {
+  flex: 0.8;
+  position: sticky;
+  top: 100px; /* Stays in view as you read */
+}
+
+.side-image {
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 1024px) {
+  .info-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .info-image-container {
+    position: static;
+    width: 100%;
+  }
+  
+  .doors-info-section {
+    padding: 60px 5%;
+  }
+}
+
+/* --- New Animations --- */
+.animate-fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 1s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Standard Door Section Styling */
+.doors-standard-section {
+  padding: 80px 10%;
+  background-color: #fafafa; /* Subtle contrast from the white section above */
+}
+
+.standard-container {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Left Image Styling */
+.standard-image-container {
+  flex: 1;
+}
+
+.standard-side-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  display: block;
+}
+
+/* Right Content Styling */
+.standard-text-content {
+  flex: 1;
+}
+
+.standard-title {
+  color: #003366;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.standard-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 992px) {
+  .standard-container {
+    flex-direction: column-reverse; /* Stacks image below text on mobile */
+    gap: 40px;
+    text-align: left;
+  }
+  
+  .doors-standard-section {
+    padding: 60px 5%;
+  }
+}
+
+/* --- Animations --- */
+.animate-slide-in-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* CTA Section Styling */
+.doors-cta-section {
+  padding: 100px 10%;
+  /* Premium blue gradient matching the brand identity */
+  background: linear-gradient(135deg, #004a99 0%, #0077be 50%, #00aaff 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.cta-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 50px;
+}
+
+.cta-left {
+  flex: 1;
+}
+
+.cta-title {
+  /* clamp() ensures font size scales perfectly between 320px and 1200px widths */
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.cta-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.cta-description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 450px;
+  opacity: 0.95;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 25px;
+}
+
+/* Button Interactive Styling */
+.btn-direct, .btn-route {
+  padding: 14px 35px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid #ffffff;
+}
+
+.btn-direct {
+  background: #ffffff;
+  color: #004a99;
+}
+
+.btn-direct:hover {
+  background: transparent;
+  color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.btn-route {
+  background: transparent;
+  color: #ffffff;
+}
+
+.btn-route:hover {
+  background: #ffffff;
+  color: #004a99;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* --- Responsive Layout Adjustments --- */
+
+@media (max-width: 1024px) {
+  .cta-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .cta-description {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .cta-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .doors-cta-section {
+    padding: 70px 5%;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-direct, .btn-route {
+    width: 100%;
+  }
+}

@@ -1,0 +1,198 @@
+.main-footer {
+  background-color: #002e5b;
+  color: #ffffff;
+  padding: 70px 0 25px 0;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  /* Updated grid for 4 columns */
+  grid-template-columns: 1.2fr 0.8fr 1fr 1fr; 
+  gap: 30px;
+  padding: 0 24px;
+}
+
+.footer-section h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  position: relative;
+  padding-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Animated Heading Underline */
+.footer-section h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35px;
+  height: 2px;
+  background-color: #00aaff;
+  transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.footer-section:hover h3::after {
+  width: 60px;
+}
+
+.footer-logo {
+  height: 95px; 
+  margin-bottom: 20px;
+  transition: transform 0.4s ease;
+  filter: brightness(1);
+}
+
+.footer-logo:hover {
+  transform: scale(1.08) rotate(-1deg);
+}
+
+.footer-description {
+  color: #c1d1e0;
+  line-height: 1.7;
+  font-size: 14.5px;
+  margin-bottom: 25px;
+  padding-right: 20px;
+}
+
+/* Link Hover Animations */
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 14px;
+}
+
+.footer-links li a {
+  color: #c1d1e0;
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  display: inline-block;
+  position: relative;
+}
+
+.footer-links li a:hover {
+  color: #ffffff;
+  transform: translateX(10px);
+}
+
+/* Contact Item Styles */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  color: #c1d1e0;
+  font-size: 14.5px;
+  transition: color 0.3s ease;
+}
+
+.contact-item:hover {
+  color: #ffffff;
+}
+
+.contact-item svg {
+  color: #00aaff;
+}
+
+/* Social Icon Hover Effects */
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.social-icon:hover {
+  background: #00aaff;
+  transform: translateY(-5px) rotate(10deg);
+  box-shadow: 0 5px 15px rgba(0, 170, 255, 0.4);
+}
+
+/* Bottom Copyright Bar */ 
+.footer-bottom {
+  text-align: center;
+  margin-top: 60px;
+  padding: 25px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: #8fa7bc;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive Tablet/Mobile */
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .footer-section h3::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .contact-item {
+    justify-content: center;
+  }
+  
+  .social-links {
+    justify-content: center;
+  }
+
+  .footer-links li a:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start; /* Aligns icon with the top line of the address */
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.address-item span {
+  line-height: 1.5;
+  font-size: 0.9rem;
+  max-width: 250px; /* Prevents address from stretching too wide on desktop */
+}
+
+/* Responsive fix for mobile */
+@media (max-width: 768px) {
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .address-item span {
+    max-width: 100%; /* Allows full width on smaller screens */
+  }
+}

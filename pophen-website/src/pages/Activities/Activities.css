@@ -1,0 +1,345 @@
+.activities-page {
+  overflow-x: hidden;
+}
+
+.activities-hero {
+  display: flex;
+  min-height: 550px;
+  width: 100%;
+  background-color: #0a1120;
+}
+
+/* Left Content Area with Brand Gradient */
+.activities-hero-content {
+  flex: 1.1;
+  background: linear-gradient(135deg, #003366 0%, #0077be 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 80px 60px;
+}
+
+.content-inner {
+  max-width: 600px;
+  width: 100%;
+}
+
+.category-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+.main-title {
+  font-size: clamp(2.5rem, 5.5vw, 4.8rem); /* Fluid typography for responsiveness */
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Right Image Area */
+.activities-hero-image {
+  flex: 1.4;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Animations for an 'Alive' Feel --- */
+.animate-slide-in-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; filter: blur(5px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+  .activities-hero {
+    flex-direction: column; /* Stack vertically on tablets/mobile */
+  }
+  
+  .activities-hero-content {
+    padding: 100px 40px;
+    text-align: center;
+  }
+  
+  .activities-hero-image {
+    height: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2.2rem;
+  }
+  
+  .activities-hero-image {
+    height: 350px;
+  }
+}
+
+/* --- ACTIVITIES SECTION --- */
+
+.activities-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-subtitle {
+  color: #0073bb;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #002e5b;
+  margin-bottom: 20px;
+}
+
+.section-desc {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Grid Layout */
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns for desktop */
+  gap: 30px;
+}
+
+/* Card Styling */
+.activity-card {
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 25px 0;
+  padding-left: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-content h3 {
+  color: #002e5b;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.card-content p {
+  color: #666;
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+/* Read More Button */
+.read-more-btn {
+  align-self: flex-start;
+  background-color: #0073bb;
+  color: white;
+  padding: 10px 22px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.read-more-btn:hover {
+  background-color: #002e5b;
+}
+
+/* Bottom View Activities Button */
+.view-all-container {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.view-activities-btn {
+  display: inline-block;
+  background-color: #0073bb;
+  color: white;
+  padding: 15px 35px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.view-activities-btn:hover {
+  transform: scale(1.05);
+}
+
+/* --- RESPONSIVE GRID --- */
+
+@media (max-width: 1024px) {
+  .activities-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .activities-grid {
+    grid-template-columns: 1fr; /* 1 column for mobile */
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Final CTA Section Styling */
+.activities-cta-section {
+  padding: 120px 10%;
+  /* Gradient matching brand imagery */
+  background: linear-gradient(105deg, #003366 0%, #0077be 60%, #00aaff 100%);
+  color: #ffffff;
+}
+
+.cta-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+.cta-left {
+  flex: 1.2;
+}
+
+.cta-title {
+  font-size: clamp(2.5rem, 6vw, 3.5rem); 
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.cta-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.cta-subtext {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  opacity: 0.95;
+  max-width: 480px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+/* Button Styling based on image */
+.btn-contact, .btn-route {
+  padding: 15px 35px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-contact {
+  background-color: #ffffff;
+  color: #0077be;
+  border: 2px solid #ffffff;
+}
+
+.btn-contact:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.btn-route {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.btn-route:hover {
+  background-color: #ffffff;
+  color: #0077be;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1100px) {
+  .cta-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .cta-subtext {
+    margin: 0 auto;
+  }
+
+  .cta-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+}

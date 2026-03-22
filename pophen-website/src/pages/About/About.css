@@ -1,0 +1,344 @@
+/* Container */
+.about-page {
+  overflow-x: hidden;
+}
+
+/* Hero Section Split Layout */
+.about-hero {
+  display: flex;
+  min-height: 80vh;
+  width: 100%;
+}
+
+/* Left Content Side */
+.about-hero-content {
+  flex: 1;
+  background-color: #0089d0; /* Exact blue from Brecon branding */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 60px;
+}
+
+.content-wrapper {
+  max-width: 500px;
+  width: 100%;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  opacity: 0.9;
+  color: #ffffff;
+}
+
+.hero-main-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem); /* Responsive font sizing */
+  line-height: 1.1;
+  font-weight: 300;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.accent-line {
+  width: 60px;
+  height: 4px;
+  background-color: #ffffff;
+  margin-top: 30px;
+}
+
+/* Right Image Side */
+.about-hero-image {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.about-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- ANIMATIONS --- */
+
+.animate-slide-in-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out both;
+}
+
+.hero-img-zoom {
+  animation: subtleZoom 10s infinite alternate ease-in-out;
+}
+
+@keyframes slideInLeft {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes subtleZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* --- RESPONSIVENESS --- */
+
+@media (max-width: 992px) {
+  .about-hero {
+    flex-direction: column;
+  }
+
+  .about-hero-content {
+    justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-hero-image {
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-main-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* --- TARGETS SECTION --- */
+
+.targets-section {
+  display: flex;
+  min-height: 70vh;
+  width: 100%;
+  margin-top: 70px;
+  margin-bottom: 70px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.targets-text-side {
+  flex: 1;
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.targets-intro {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.targets-title {
+  font-size: 3rem;
+  color: #002e5b; /* Deep blue from branding */
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.targets-list {
+  list-style: none;
+  padding: 0;
+}
+
+.targets-list li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 20px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* Custom Bullet Points */
+.targets-list li::before {
+  content: "•";
+  color: #002e5b;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  font-size: 1.5rem;
+  top: -4px;
+}
+
+.targets-image-side {
+  flex: 1;
+}
+
+.targets-image-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- REVEAL ANIMATION --- */
+/* To trigger this when scrolling, you can use Intersection Observer 
+   or just a simple entrance animation for now */
+.targets-text-side {
+  animation: fadeInUp 1s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVENESS --- */
+
+@media (max-width: 1024px) {
+  .targets-text-side {
+    padding: 60px 40px;
+  }
+  
+  .targets-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 850px) {
+  .targets-section {
+    flex-direction: column; /* Stack on mobile */
+  }
+
+  .targets-image-side {
+    height: 400px; /* Give image fixed height when stacked */
+  }
+
+  .targets-text-side {
+    order: 1; /* Text stays on top */
+  }
+  
+  .targets-image-side {
+    order: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .targets-text-side {
+    padding: 40px 20px;
+  }
+  
+  .targets-title {
+    font-size: 2rem;
+  }
+}
+
+/* --- CONTACT CTA SECTION --- */
+
+.contact-cta-section {
+  width: 100%;
+  /* Gradient matching the brand identity in the images */
+  background: linear-gradient(90deg, #003366 0%, #0073bb 100%); 
+  padding: 100px 0;
+  color: #ffffff;
+  margin-top: 0; /* Flush with the section above */
+}
+
+.cta-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cta-left {
+  flex: 1;
+}
+
+.cta-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 300;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.cta-right {
+  flex: 1;
+  padding-left: 60px;
+}
+
+.cta-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 35px;
+  font-weight: 300;
+}
+
+.cta-button-white {
+  display: inline-block;
+  padding: 16px 40px;
+  background-color: #ffffff;
+  color: #0073bb;
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.cta-button-white:hover {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* --- RESPONSIVENESS --- */
+
+@media (max-width: 992px) {
+  .cta-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cta-right {
+    padding-left: 0;
+    margin-top: 40px;
+  }
+  
+  .cta-text br {
+    display: none; /* Better text flow on tablet/mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-cta-section {
+    padding: 70px 20px;
+  }
+  
+  .cta-title {
+    font-size: 2.2rem;
+  }
+}

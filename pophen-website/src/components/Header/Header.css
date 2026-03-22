@@ -1,0 +1,245 @@
+/* Main Header Container */
+.main-header {
+  width: 100%;
+  /* Using a deep blue/dark gray to make the white logo visible */
+  background-color: #002e5b; 
+  padding: 10px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+/* Logo Styling */
+.logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 65px; /* Adjust height based on your logo shape */
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 35px; /* Spacing between menu items */
+}
+
+/* Links Styling */
+.nav-list li a {
+  text-decoration: none;
+  color: #ffffff; /* White text for contrast */
+  font-weight: 500;
+  font-size: 15px;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.nav-list li a:hover {
+  color: #00aaff; /* Light blue highlight on hover */
+}
+
+/* Dropdown Logic */
+.dropdown {
+  position: relative;
+  padding-bottom: 5px; /* Prevents menu closing when moving mouse down */
+}
+
+.arrow {
+  display: inline-block;
+  width: 0; 
+  height: 0; 
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #ffffff; /* White arrow */
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg); /* Arrow flips up on hover */
+}
+
+/* Actual Dropdown Menu Box */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff; /* White background for the list for readability */
+  min-width: 220px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  list-style: none;
+  padding: 10px 0;
+  margin-top: 10px;
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li a {
+  color: #333333 !important; /* Dark text inside white dropdown */
+  padding: 12px 20px;
+  font-size: 14px;
+  display: block;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-menu li:last-child a {
+  border-bottom: none;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f8f9fa;
+  color: #002e5b !important;
+  padding-left: 25px; /* Subtle slide effect */
+} 
+
+/* Hamburger Button Styling */
+.menu-toggle {
+  display: none; /* Hidden on desktop */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 0;
+}
+
+.menu-toggle .bar {
+  width: 100%;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Tablet and Mobile adjustments */
+@media (max-width: 992px) {
+  .nav-list {
+    gap: 20px; /* Reduce spacing on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex; /* Show hamburger on mobile */
+  }
+
+  /* Hamburger to 'X' Animation */
+  .menu-toggle.open .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+  .menu-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.open .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  /* Mobile Nav Drawer */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Hidden by default */
+    width: 280px;
+    height: 100vh;
+    background-color: #002e5b; 
+    flex-direction: column;
+    padding: 100px 30px;
+    transition: right 0.4s ease-in-out;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    display: block; /* Overwrite flex display */
+  }
+
+  .nav-menu.active {
+    right: 0; /* Slide in */
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .nav-list li {
+    width: 100%;
+  }
+
+  .nav-list li a {
+    font-size: 18px;
+    width: 100%;
+  }
+
+  /* Adjust Dropdowns for Mobile */
+  .dropdown-menu {
+    position: static; /* Stack inside the menu */
+    opacity: 1;
+    visibility: visible;
+    display: none; /* Hide by default on mobile */
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+    transform: none;
+    margin-top: 10px;
+    min-width: 100%;
+  }
+
+  .dropdown:hover .dropdown-menu {
+    display: block; /* Show on hover in mobile too, or you can change to click */
+  }
+
+  .dropdown-menu li a {
+    color: #ffffff !important; /* Keep text white in the mobile drawer */
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .arrow {
+    border-top-color: #ffffff;
+  }
+}
+
+/* Small phone adjustment */
+@media (max-width: 480px) {
+  .header-logo {
+    height: 50px;
+  }
+  
+  .nav-menu {
+    width: 100%; /* Full screen width on very small phones */
+  }
+}

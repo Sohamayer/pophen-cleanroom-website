@@ -1,0 +1,417 @@
+.mobile-air-page {
+  overflow-x: hidden;
+}
+
+.mobile-air-hero {
+  display: flex;
+  min-height: 500px;
+  width: 100%;
+  background-color: #0a1120;
+}
+
+/* Left Content Area */
+.mobile-air-hero-content {
+  flex: 1.2;
+  background: linear-gradient(135deg, #003366 0%, #0077be 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 80px 60px;
+}
+
+.content-inner {
+  max-width: 600px;
+  width: 100%;
+}
+
+.category-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.main-title {
+  font-size: clamp(2.5rem, 6vw, 5rem); /* Responsive typography */
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Right Image Area */
+.mobile-air-hero-image {
+  flex: 1.5;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.5s ease-out;
+}
+
+.mobile-air-hero-image:hover .hero-right-img {
+  transform: scale(1.05); /* Subtle 'alive' interaction */
+}
+
+/* --- Animations --- */
+.animate-slide-in-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-80px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1024px) {
+  .mobile-air-hero {
+    flex-direction: column;
+  }
+  
+  .mobile-air-hero-content {
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  .mobile-air-hero-image {
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* Technical Info Section Styling */
+.air-unit-info-section {
+  padding: 100px 8%;
+  background-color: #ffffff;
+}
+
+.info-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.info-text-content {
+  flex: 1; /* Standard width for technical text */
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.technical-specs-box {
+  margin-top: 40px;
+  border-left: 4px solid #0077be;
+  padding-left: 30px;
+}
+
+.specs-title {
+  color: #003366;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.insulation-details {
+  margin-top: 20px;
+}
+
+.insulation-header {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.insulation-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.insulation-details li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.insulation-details li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: #0077be;
+}
+
+/* Large Image Styling */
+.info-image-container {
+  flex: 1.6; /* Increased ratio to make the image big */
+}
+
+.large-feature-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  transition: transform 0.6s ease;
+}
+
+.large-feature-image:hover {
+  transform: scale(1.02);
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1100px) {
+  .info-container {
+    flex-direction: column-reverse; /* Text remains priority on mobile */
+    gap: 40px;
+  }
+  
+  .info-image-container {
+    width: 100%;
+  }
+
+  .air-unit-info-section {
+    padding: 60px 5%;
+  }
+}
+
+/* --- Animations --- */
+.animate-fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Multi-System Section Styling */
+.air-unit-systems-section {
+  padding: 100px 8%;
+  background-color: #f9f9f9; /* Subtle contrast from previous section */
+}
+
+.systems-container {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Big Image on the Left */
+.systems-image-container {
+  flex: 1.8; /* Makes the image very large on the left side */
+}
+
+.large-systems-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.08);
+  display: block;
+}
+
+/* Text Content on the Right */
+.systems-text-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.system-entry {
+  position: relative;
+}
+
+.system-title {
+  color: #003366;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.system-description {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #444;
+  margin: 0;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1200px) {
+  .systems-container {
+    flex-direction: column; /* Image on top for mobile/tablet */
+    gap: 60px;
+  }
+  
+  .systems-image-container {
+    width: 100%;
+  }
+
+  .systems-text-content {
+    text-align: left;
+  }
+}
+
+/* --- Animations --- */
+.animate-slide-in-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Final CTA Section Styling */
+.air-unit-cta-section {
+  padding: 120px 10%;
+  /* Gradient matching the provided brand imagery */
+  background: linear-gradient(105deg, #003366 0%, #0077be 60%, #00aaff 100%);
+  color: #ffffff;
+}
+
+.cta-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+.cta-left {
+  flex: 1.2;
+}
+
+.cta-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem); /* Responsive fluid typography */
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.cta-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.cta-subtext {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  opacity: 0.95;
+  max-width: 480px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+/* Button Styling */
+.btn-contact, .btn-route {
+  padding: 15px 35px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-contact {
+  background-color: #ffffff;
+  color: #0077be;
+  border: 2px solid #ffffff;
+}
+
+.btn-contact:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.btn-route {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.btn-route:hover {
+  background-color: #ffffff;
+  color: #0077be;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1100px) {
+  .cta-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .cta-subtext {
+    margin: 0 auto;
+  }
+
+  .cta-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .air-unit-cta-section {
+    padding: 80px 5%;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-contact, .btn-route {
+    width: 100%;
+  }
+}
